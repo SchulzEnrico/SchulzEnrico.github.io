@@ -1756,12 +1756,8 @@ html body .topbar .bar .bar-name {
 html body .fm:not(.fm-a4) .fm-nav .fm-row .fm-esd { grid-column: 2; justify-self: center; }
 @media (max-width: 640px) { html body .fm:not(.fm-a4) .fm-nav .fm-row .fm-esd { margin: 0 auto 0 8px; } }
 
-/* 17.12.: Kopfleiste – eigener Knopf zu ES-zen: „Z“ in derselben Bauart wie das „E“, ab Tablet mit Namen */
-.bar-zen { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: auto; padding: 0 14px 0 10px; color: var(--text, #d0d0d5); font-size: 14px; font-weight: 600; white-space: nowrap; }
-.bar-zen:hover, .bar-zen:focus-visible { color: #fff; }
-@media (max-width: 640px) {
-  .bar-zen { width: 42px; padding: 0; }
-  .bar-zen-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .has-fm .topbar .bar-zen { margin-left: 0; }
-}
+/* 17.12.: Kopfleiste – eigener Knopf zu ES-zen.
+   20.12. (Enrico 08:15 „ohne das ES-Zen dahinter … immer das Favicon und App Symbol der jeweiligen Anwendung“): nur das Favicon von ES-zen, ohne Schriftzug, gleich groß wie der Knopf zu E-Sources */
+.bar-zen-ico { display: block; border-radius: 6px; }
+@media (max-width: 640px) { .has-fm .topbar .bar-zen { margin-left: 0; } } /* bleibt direkt neben dem Knopf zu E-Sources */
 @media (max-width: 359px) { .topbar .bar-demo, .topbar .burger { width: 35px; height: 38px; } }
