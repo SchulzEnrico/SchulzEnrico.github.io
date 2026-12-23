@@ -1034,7 +1034,6 @@ section[tabindex="-1"]:focus { outline: none; }
 .foot-icon:hover { box-shadow: var(--raised-sm), 0 0 0 1px rgba(var(--gold), .30), 0 0 14px rgba(var(--gold), .30); }
 @media (hover: hover) { .step-head:hover { border-color: rgba(var(--gold), .40); } }
 .skill-toggle:hover { text-shadow: 0 0 10px rgba(var(--gold), .40); }
-.topbar .lang a:hover { box-shadow: 0 0 0 1px rgba(var(--gold), .35), 0 0 10px rgba(var(--gold), .25); }
 .fm-name:hover .label { box-shadow: 0 0 16px rgba(var(--gold), .40); }
 .brand-es:hover .brand-mark, .brand-es:focus-visible .brand-mark,
 .fm-brand:hover svg,
@@ -1712,16 +1711,14 @@ html body .step-future .step-head:is(:hover, :focus-visible, [aria-expanded="tru
   background: linear-gradient(145deg, #1d1d23, #121216); box-shadow: var(--raised-sm);
   transition: box-shadow .2s;
 }
-.bar-demo-ico { display: block; width: 24px; height: 24px; transition: filter .25s ease; }
-.bar-demo:hover, .bar-demo:focus-visible { box-shadow: var(--raised-sm), 0 0 0 1px rgba(228, 82, 44, .38), 0 0 12px rgba(228, 82, 44, .22); }
-.bar-demo:hover .bar-demo-ico, .bar-demo:focus-visible .bar-demo-ico { filter: drop-shadow(0 0 6px rgba(228, 82, 44, .35)) brightness(1.08); }
+.bar-demo-ico { display: block; width: 24px; height: 24px; }
 .bar-demo:active { box-shadow: var(--pressed); }
 .bar-demo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 640px) {
   .has-fm .topbar .bar-apps { margin-left: auto; }
   .has-fm .topbar .burger { margin-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .bar-demo, .bar-demo-ico { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bar-demo, .topbar .lang a { transition: none; } }
 /* 21.11.: Name sitzt auf allen Geräten oben rechts exakt auf der Rahmenlinie der Kopfleiste (Grundlinie = Rahmen).
    Verlauf = der Verlauf des Rahmens (.liquid::before, 135°) in derselben Geometrie wie die Leiste, nur deckend,
    damit jeder Buchstabe die Farbe des Rahmens an seiner Stelle trägt. Leiste dafür etwas tiefer. */
@@ -1765,6 +1762,9 @@ html body .fm:not(.fm-a4) .fm-nav .fm-row .fm-esd { grid-column: 2; justify-self
 .bar-apps .bar-demo { background: none; box-shadow: none; } /* 06:18: ein Verlauf über die ganze Leiste statt je Knopf */
 .bar-apps .bar-demo:first-child { border-radius: 12px 0 0 12px; }
 .bar-apps .bar-demo:last-child { border-radius: 0 12px 12px 0; box-shadow: inset 1px 0 0 rgba(255, 255, 255, .09); }
-.bar-apps .bar-demo:hover, .bar-apps .bar-demo:focus-visible { position: relative; z-index: 1; box-shadow: 0 0 0 1px rgba(228, 82, 44, .38), 0 0 12px rgba(228, 82, 44, .22); }
+/* 23.12. (Enrico 06:58): Hover aller Knöpfe der Kopfleiste wie beim Menü-Knopf – derselbe Ring, derselbe Schein */
+.bar-apps .bar-demo:is(:hover, :focus-visible) { position: relative; z-index: 1; }
+.bar-apps .bar-demo:is(:hover, :focus-visible), .topbar .lang a:is(:hover, :focus-visible) { box-shadow: 0 0 0 1px rgba(var(--gold), .30), 0 0 18px rgba(var(--gold), .30); }
+.topbar .lang a { transition: box-shadow .2s; }
 .bar-apps .bar-demo:active { box-shadow: var(--pressed); }
 @media (max-width: 359px) { .topbar .bar-demo, .topbar .burger { width: 35px; height: 38px; } }
