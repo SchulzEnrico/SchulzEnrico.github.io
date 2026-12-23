@@ -1718,7 +1718,7 @@ html body .step-future .step-head:is(:hover, :focus-visible, [aria-expanded="tru
 .bar-demo:active { box-shadow: var(--pressed); }
 .bar-demo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 640px) {
-  .has-fm .topbar .bar-demo { margin-left: auto; }
+  .has-fm .topbar .bar-apps { margin-left: auto; }
   .has-fm .topbar .burger { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .bar-demo, .bar-demo-ico { transition: none; } }
@@ -1760,5 +1760,11 @@ html body .fm:not(.fm-a4) .fm-nav .fm-row .fm-esd { grid-column: 2; justify-self
 /* 17.12.: Kopfleiste – eigener Knopf zu ES-zen.
    20.12. (Enrico 08:15 „ohne das ES-Zen dahinter … immer das Favicon und App Symbol der jeweiligen Anwendung“): nur das Favicon von ES-zen, ohne Schriftzug, gleich groß wie der Knopf zu E-Sources */
 .bar-zen-ico { display: block; border-radius: 6px; }
-@media (max-width: 640px) { .has-fm .topbar .bar-zen { margin-left: 0; } } /* bleibt direkt neben dem Knopf zu E-Sources */
+/* 23.12. (Enrico 05:48): die beiden Knöpfe als Leiste – Form der Knöpfe wie bisher (12 px), innen gerade, Zeichen genau mittig */
+.bar-apps { flex: none; display: flex; border-radius: 12px; box-shadow: var(--raised-sm); }
+.bar-apps .bar-demo { box-shadow: none; }
+.bar-apps .bar-demo:first-child { border-radius: 12px 0 0 12px; }
+.bar-apps .bar-demo:last-child { border-radius: 0 12px 12px 0; box-shadow: inset 1px 0 0 rgba(255, 255, 255, .09); }
+.bar-apps .bar-demo:hover, .bar-apps .bar-demo:focus-visible { position: relative; z-index: 1; box-shadow: 0 0 0 1px rgba(228, 82, 44, .38), 0 0 12px rgba(228, 82, 44, .22); }
+.bar-apps .bar-demo:active { box-shadow: var(--pressed); }
 @media (max-width: 359px) { .topbar .bar-demo, .topbar .burger { width: 35px; height: 38px; } }
