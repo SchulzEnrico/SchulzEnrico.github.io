@@ -1761,8 +1761,8 @@ html body .fm:not(.fm-a4) .fm-nav .fm-row .fm-esd { grid-column: 2; justify-self
    20.12. (Enrico 08:15 „ohne das ES-Zen dahinter … immer das Favicon und App Symbol der jeweiligen Anwendung“): nur das Favicon von ES-zen, ohne Schriftzug, gleich groß wie der Knopf zu E-Sources */
 .bar-zen-ico { display: block; border-radius: 6px; }
 /* 23.12. (Enrico 05:48): die beiden Knöpfe als Leiste – Form der Knöpfe wie bisher (12 px), innen gerade, Zeichen genau mittig */
-.bar-apps { flex: none; display: flex; border-radius: 12px; box-shadow: var(--raised-sm); }
-.bar-apps .bar-demo { box-shadow: none; }
+.bar-apps { flex: none; display: flex; border-radius: 12px; background: linear-gradient(145deg, #1d1d23, #121216); box-shadow: var(--raised-sm); }
+.bar-apps .bar-demo { background: none; box-shadow: none; } /* 06:18: ein Verlauf über die ganze Leiste statt je Knopf */
 .bar-apps .bar-demo:first-child { border-radius: 12px 0 0 12px; }
 .bar-apps .bar-demo:last-child { border-radius: 0 12px 12px 0; box-shadow: inset 1px 0 0 rgba(255, 255, 255, .09); }
 .bar-apps .bar-demo:hover, .bar-apps .bar-demo:focus-visible { position: relative; z-index: 1; box-shadow: 0 0 0 1px rgba(228, 82, 44, .38), 0 0 12px rgba(228, 82, 44, .22); }
